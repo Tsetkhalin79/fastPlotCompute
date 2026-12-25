@@ -1,0 +1,45 @@
+{
+  "name": "fastplotcompute",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "FastPlotCompute is a standalone numerical computation library for mathematical expressions, computed data sources, dependency graphs, adaptive sampling, scalar fields, implicit functions, and recurrent sequences.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "spec",
+    "LICENSE",
+    "examples/sources.json",
+    "examples/numeric.mjs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node bundle.mjs",
+    "test": "vitest run tests/compute.test.ts"
+  },
+  "devDependencies": {
+    "rollup": "4.70.2",
+    "rollup-plugin-dts": "6.5.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tsetkhalin79/fastPlotCompute.git"
+  },
+  "homepage": "https://github.com/Tsetkhalin79/fastPlotCompute#readme",
+  "bugs": "https://github.com/Tsetkhalin79/fastPlotCompute/issues",
+  "keywords": [
+    "numerical",
+    "fpel",
+    "sampling",
+    "dag",
+    "wasm"
+  ]
+}

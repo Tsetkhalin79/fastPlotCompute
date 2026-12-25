@@ -1,0 +1,57 @@
+// Imported exclusively by the opt-in computational entry and its consumers.
+export const PORTABLE_LIMITS = Object.freeze({
+  length: 2048,
+  tokens: 512,
+  nodes: 256,
+  depth: 32,
+  names: 64,
+  parameters: 32,
+  sources: 16,
+  edges: 32,
+  graphDepth: 8,
+  fanOut: 8,
+  aliases: 16,
+  history: 16,
+  cells: 65536,
+  coordinates: 8192,
+  points: 32768,
+  evaluations: 65536,
+  work: 1048576,
+  bytes: 33554432,
+  timeoutMs: 500,
+  subdivisions: 8192,
+  diagnostics: 12,
+  cache: 48,
+});
+export const LOCAL_LIMITS = Object.freeze({
+  ...PORTABLE_LIMITS,
+  cells: 1048576,
+  points: 1000000,
+  evaluations: 2000000,
+  work: 128000000,
+  bytes: 268435456,
+  timeoutMs: 15000,
+});
+export const SAMPLING = Object.freeze({
+  width: 900,
+  height: 520,
+  dpr: 1,
+  tolerancePx: 0.75,
+  intervals: 32,
+  depth: 16,
+  minFraction: 1e-12,
+  maxFraction: 1 / 64,
+  checkpoint: 128,
+  maxPixels: 8192,
+  maxDpr: 4,
+  transcendentalCost: 16,
+  inputBytes: 2097152,
+});
+export const DOCUMENT_LIMITS = { depth: 32, items: 160000 };
+export const MESH = {
+  maxNodes: 1000000,
+  maxWork: 12000000,
+  maxSegments: 300000,
+  maxLevels: 64,
+  levels: 8,
+} as const;

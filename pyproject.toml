@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastplotcompute"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "FastPlotCompute is a standalone numerical computation library for mathematical expressions, computed data sources, dependency graphs, adaptive sampling, scalar fields, implicit functions, and recurrent sequences."
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/Tsetkhalin79/fastPlotCompute"
+Documentation = "https://github.com/Tsetkhalin79/fastPlotCompute#readme"
+Issues = "https://github.com/Tsetkhalin79/fastPlotCompute/issues"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["fastplotcompute"]
+
+[tool.setuptools.package-data]
+fastplotcompute = ["py.typed"]
+
+[tool.setuptools.data-files]
+"share/fastplotcompute/spec" = ["spec/*.md", "spec/*.json"]
+"share/fastplotcompute/examples" = ["examples/sources.json", "examples/numeric.py"]

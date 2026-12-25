@@ -1,0 +1,5 @@
+include Cargo.toml Cargo.lock LICENSE README.md notices.py
+recursive-include src *.rs *.json
+recursive-include spec *.md *.json
+recursive-include tests *.rs *.py
+recursive-include examples *.json *.py

@@ -1,0 +1,644 @@
+{
+  "linear": {
+    "parameters": {
+      "m": 1.5,
+      "b": -2
+    },
+    "sources": [
+      {
+        "id": "curve",
+        "source": {
+          "kind": "function",
+          "language": "fpel",
+          "languageVersion": 1,
+          "domain": [
+            -5,
+            5
+          ],
+          "sampling": {
+            "mode": "fixed",
+            "count": 241
+          },
+          "expression": "m*x+b"
+        }
+      }
+    ]
+  },
+  "circle": {
+    "parameters": {
+      "r": 2
+    },
+    "sources": [
+      {
+        "id": "curve",
+        "source": {
+          "kind": "parametric",
+          "language": "fpel",
+          "languageVersion": 1,
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "sampling": {
+            "mode": "adaptive",
+            "tolerancePx": 0.5
+          },
+          "expressions": {
+            "x": "r*cos(t)",
+            "y": "r*sin(t)"
+          }
+        }
+      }
+    ]
+  },
+  "discrete": {
+    "parameters": {
+      "q": 0.86
+    },
+    "sources": [
+      {
+        "id": "sequence",
+        "source": {
+          "kind": "discrete",
+          "language": "fpel",
+          "languageVersion": 1,
+          "domain": [
+            0,
+            16
+          ],
+          "sampling": {
+            "mode": "fixed",
+            "count": 17
+          },
+          "expression": "(-q)^n"
+        }
+      }
+    ]
+  },
+  "measurements": {
+    "parameters": {},
+    "sources": [
+      {
+        "id": "observations",
+        "data": [
+          {
+            "x": 0,
+            "y": 2.2
+          },
+          {
+            "x": 1,
+            "y": 2.65
+          },
+          {
+            "x": 2,
+            "y": 3.8
+          },
+          {
+            "x": 3,
+            "y": 4.24
+          },
+          {
+            "x": 4,
+            "y": 5.1
+          },
+          {
+            "x": 5,
+            "y": 6.45
+          }
+        ]
+      },
+      {
+        "id": "theory",
+        "source": {
+          "kind": "function",
+          "language": "fpel",
+          "languageVersion": 1,
+          "domain": [
+            0,
+            5
+          ],
+          "sampling": {
+            "mode": "fixed",
+            "count": 241
+          },
+          "expression": "2+0.8*x"
+        }
+      },
+      {
+        "id": "residual",
+        "source": {
+          "kind": "derived",
+          "language": "fpel",
+          "languageVersion": 1,
+          "expression": "obs-fit",
+          "sources": {
+            "obs": "observations",
+            "fit": "theory"
+          },
+          "alignment": {
+            "mode": "reference",
+            "reference": "obs",
+            "modelEvaluation": "exact",
+            "missing": "gap"
+          }
+        }
+      }
+    ]
+  },
+  "models": {
+    "parameters": {
+      "a": 1,
+      "b": 1.6,
+      "w": 2
+    },
+    "sources": [
+      {
+        "id": "first",
+        "source": {
+          "kind": "function",
+          "language": "fpel",
+          "languageVersion": 1,
+          "domain": [
+            -5,
+            5
+          ],
+          "sampling": {
+            "mode": "fixed",
+            "count": 241
+          },
+          "expression": "a*sin(w*x)"
+        }
+      },
+      {
+        "id": "second",
+        "source": {
+          "kind": "function",
+          "language": "fpel",
+          "languageVersion": 1,
+          "domain": [
+            -5,
+            5
+          ],
+          "sampling": {
+            "mode": "fixed",
+            "count": 241
+          },
+          "expression": "b*sin(w*x+0.3)"
+        }
+      },
+      {
+        "id": "delta",
+        "source": {
+          "kind": "derived",
+          "language": "fpel",
+          "languageVersion": 1,
+          "expression": "u-v",
+          "sources": {
+            "u": "first",
+            "v": "second"
+          },
+          "alignment": {
+            "mode": "exact"
+          }
+        }
+      }
+    ]
+  },
+  "temperature": {
+    "parameters": {
+      "A": 10
+    },
+    "sources": [
+      {
+        "id": "result",
+        "source": {
+          "language": "fpel",
+          "languageVersion": 1,
+          "kind": "scalarField",
+          "expression": "20+A*exp(-0.5*(x*x+y*y))",
+          "grid": {
+            "x": {
+              "domain": [
+                -3,
+                3
+              ],
+              "count": 64
+            },
+            "y": {
+              "domain": [
+                -3,
+                3
+              ],
+              "count": 64
+            }
+          }
+        }
+      }
+    ]
+  },
+  "thermalResidual": {
+    "parameters": {
+      "A": 10
+    },
+    "sources": [
+      {
+        "id": "probe",
+        "source": {
+          "kind": "measuredField",
+          "grid": {
+            "x": [
+              -2,
+              -1.5,
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5,
+              2
+            ],
+            "y": [
+              -2,
+              -1.5,
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5,
+              2
+            ]
+          },
+          "values": [
+            20.1087,
+            20.6018,
+            21.1097,
+            21.4132,
+            21.3534,
+            20.9755,
+            20.532,
+            20.2769,
+            20.2576,
+            20.452,
+            21.0264,
+            21.92,
+            22.8278,
+            23.2465,
+            22.9022,
+            22.0182,
+            21.0816,
+            20.4267,
+            20.9175,
+            21.7582,
+            23.3037,
+            25.0685,
+            26.0653,
+            25.6368,
+            24.0539,
+            22.18,
+            20.7242,
+            21.3513,
+            22.5225,
+            24.7434,
+            27.3265,
+            28.825,
+            28.2495,
+            25.9618,
+            23.2076,
+            21.0373,
+            21.5322,
+            22.8561,
+            25.3711,
+            28.2991,
+            30.0,
+            29.3509,
+            26.7595,
+            23.6369,
+            21.1745,
+            21.3513,
+            22.5225,
+            24.7434,
+            27.3265,
+            28.825,
+            28.2495,
+            25.9618,
+            23.2076,
+            21.0373,
+            20.9175,
+            21.7582,
+            23.3037,
+            25.0685,
+            26.0653,
+            25.6368,
+            24.0539,
+            22.18,
+            20.7242,
+            20.452,
+            21.0264,
+            21.92,
+            22.8278,
+            23.2465,
+            22.9022,
+            22.0182,
+            21.0816,
+            20.4267,
+            20.1087,
+            20.6018,
+            21.1097,
+            21.4132,
+            21.3534,
+            20.9755,
+            20.532,
+            20.2769,
+            20.2576
+          ]
+        }
+      },
+      {
+        "id": "model",
+        "source": {
+          "language": "fpel",
+          "languageVersion": 1,
+          "kind": "scalarField",
+          "expression": "20+A*exp(-0.5*(x*x+y*y))",
+          "grid": {
+            "input": "probe"
+          }
+        }
+      },
+      {
+        "id": "result",
+        "source": {
+          "language": "fpel",
+          "languageVersion": 1,
+          "kind": "scalarField",
+          "expression": "measured-predicted",
+          "sources": {
+            "measured": "probe",
+            "predicted": "model"
+          }
+        }
+      }
+    ]
+  },
+  "implicit": {
+    "parameters": {
+      "r": 2
+    },
+    "sources": [
+      {
+        "id": "result",
+        "source": {
+          "language": "fpel",
+          "languageVersion": 1,
+          "kind": "implicit",
+          "expression": "x*x+y*y-r*r",
+          "grid": {
+            "x": {
+              "domain": [
+                -3,
+                3
+              ],
+              "count": 64
+            },
+            "y": {
+              "domain": [
+                -3,
+                3
+              ],
+              "count": 64
+            }
+          },
+          "level": 0
+        }
+      }
+    ]
+  },
+  "logistic": {
+    "parameters": {
+      "r": 3.8
+    },
+    "sources": [
+      {
+        "id": "result",
+        "source": {
+          "language": "fpel",
+          "languageVersion": 1,
+          "kind": "recurrence",
+          "expression": "r*prev1*(1-prev1)",
+          "initial": [
+            0.2
+          ],
+          "count": 40
+        }
+      }
+    ]
+  },
+  "movingAverage": {
+    "sources": [
+      {
+        "id": "raw",
+        "data": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 16
+          },
+          {
+            "x": 5,
+            "y": 25
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "source": {
+          "kind": "transform",
+          "input": "raw",
+          "operator": "movingAverage",
+          "window": 3
+        }
+      }
+    ]
+  },
+  "derivative": {
+    "sources": [
+      {
+        "id": "raw",
+        "data": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 16
+          },
+          {
+            "x": 5,
+            "y": 25
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "source": {
+          "kind": "transform",
+          "input": "raw",
+          "operator": "derivative"
+        }
+      }
+    ]
+  },
+  "integral": {
+    "sources": [
+      {
+        "id": "raw",
+        "data": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 16
+          },
+          {
+            "x": 5,
+            "y": 25
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "source": {
+          "kind": "transform",
+          "input": "raw",
+          "operator": "integral"
+        }
+      }
+    ]
+  },
+  "flow": {
+    "sources": [
+      {
+        "id": "flow",
+        "data": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2.1
+          },
+          {
+            "x": 2,
+            "y": 2.2
+          },
+          {
+            "x": 3,
+            "y": 1.9
+          },
+          {
+            "x": 4,
+            "y": 1.95
+          },
+          {
+            "x": 5,
+            "y": 2.05
+          }
+        ]
+      },
+      {
+        "id": "volume",
+        "source": {
+          "kind": "transform",
+          "input": "flow",
+          "operator": "integral"
+        }
+      },
+      {
+        "id": "mean",
+        "source": {
+          "kind": "transform",
+          "input": "volume",
+          "operator": "movingAverage",
+          "window": 3
+        }
+      },
+      {
+        "id": "elapsed",
+        "source": {
+          "kind": "function",
+          "language": "fpel",
+          "languageVersion": 1,
+          "expression": "x",
+          "domain": [
+            0,
+            5
+          ],
+          "sampling": {
+            "mode": "fixed",
+            "count": 6
+          }
+        }
+      },
+      {
+        "id": "residual",
+        "source": {
+          "kind": "derived",
+          "language": "fpel",
+          "languageVersion": 1,
+          "sources": {
+            "smooth": "mean",
+            "time": "elapsed"
+          },
+          "alignment": {
+            "mode": "exact"
+          },
+          "expression": "smooth-2*(time-1)"
+        }
+      }
+    ]
+  }
+}

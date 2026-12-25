@@ -1,0 +1,362 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Computed series payload only, proposed schemaVersion 2, review subset",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/definitions/id"
+    },
+    "source": {
+      "$ref": "#/definitions/source"
+    }
+  },
+  "required": [
+    "id",
+    "source"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "maxLength": 64,
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype",
+          "__proto__"
+        ]
+      }
+    },
+    "expression": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "fixed": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "fixed"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "mode",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "fixed"
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode",
+            "step"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "sampling": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/fixed"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "adaptive"
+            },
+            "tolerancePx": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "function"
+            },
+            "language": {
+              "const": "fpel"
+            },
+            "languageVersion": {
+              "const": 1
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/definitions/id"
+              },
+              "maxProperties": 32,
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "expression": {
+              "$ref": "#/definitions/expression"
+            },
+            "domain": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "sampling": {
+              "$ref": "#/definitions/sampling"
+            }
+          },
+          "required": [
+            "kind",
+            "language",
+            "languageVersion",
+            "expression",
+            "domain",
+            "sampling"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "parametric"
+            },
+            "language": {
+              "const": "fpel"
+            },
+            "languageVersion": {
+              "const": 1
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/definitions/id"
+              },
+              "maxProperties": 32,
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "expressions": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/expression"
+                },
+                "y": {
+                  "$ref": "#/definitions/expression"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "domain": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "sampling": {
+              "$ref": "#/definitions/sampling"
+            }
+          },
+          "required": [
+            "kind",
+            "language",
+            "languageVersion",
+            "expressions",
+            "domain",
+            "sampling"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "discrete"
+            },
+            "language": {
+              "const": "fpel"
+            },
+            "languageVersion": {
+              "const": 1
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/definitions/id"
+              },
+              "maxProperties": 32,
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "expression": {
+              "$ref": "#/definitions/expression"
+            },
+            "domain": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "sampling": {
+              "$ref": "#/definitions/fixed"
+            }
+          },
+          "required": [
+            "kind",
+            "language",
+            "languageVersion",
+            "expression",
+            "domain",
+            "sampling"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "derived"
+            },
+            "language": {
+              "const": "fpel"
+            },
+            "languageVersion": {
+              "const": 1
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/definitions/id"
+              },
+              "maxProperties": 32,
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "expression": {
+              "$ref": "#/definitions/expression"
+            },
+            "sources": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 16,
+              "propertyNames": {
+                "$ref": "#/definitions/id"
+              },
+              "additionalProperties": {
+                "$ref": "#/definitions/id"
+              }
+            },
+            "alignment": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "reference"
+                },
+                "reference": {
+                  "$ref": "#/definitions/id"
+                },
+                "modelEvaluation": {
+                  "const": "exact"
+                },
+                "missing": {
+                  "const": "gap"
+                }
+              },
+              "required": [
+                "mode",
+                "reference",
+                "modelEvaluation",
+                "missing"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "language",
+            "languageVersion",
+            "expression",
+            "sources",
+            "alignment"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "transform"
+            },
+            "input": {
+              "$ref": "#/definitions/id"
+            },
+            "operator": {
+              "const": "movingAverage"
+            },
+            "window": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "edge": {
+              "const": "gap"
+            },
+            "missing": {
+              "const": "reset"
+            }
+          },
+          "required": [
+            "kind",
+            "input",
+            "operator",
+            "window",
+            "edge",
+            "missing"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

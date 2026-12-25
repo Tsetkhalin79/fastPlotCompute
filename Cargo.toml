@@ -1,0 +1,15 @@
+[package]
+name = "fastplotcompute-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+repository = "https://github.com/Tsetkhalin79/fastPlotCompute"
+description = "FastPlotCompute is a standalone numerical computation library for mathematical expressions, computed data sources, dependency graphs, adaptive sampling, scalar fields, implicit functions, and recurrent sequences."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }

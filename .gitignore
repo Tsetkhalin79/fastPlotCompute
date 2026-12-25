@@ -1,0 +1,9 @@
+node_modules/
+target/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+*.whl
+*.tgz
